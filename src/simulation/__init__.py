@@ -1,0 +1,11 @@
+"""
+Simulation execution modules.
+
+This package contains modules for running SUMO simulations:
+- realtime_runner: Real-time simulation with TraCI integration
+- batch_runner: Batch simulation for experiments (Phase 2.2)
+"""
+
+from .realtime_runner import RealtimeSimulation, SimulationState
+
+__all__ = ['RealtimeSimulation', 'SimulationState']

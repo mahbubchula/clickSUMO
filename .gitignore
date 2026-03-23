@@ -93,3 +93,4 @@ sumo_docs/
 
 # Git backup folder
 .git_backup/
+coverage.xml
