@@ -11,24 +11,34 @@ Copyright © 2026 Mahbub Hassan
 
 import os
 from pathlib import Path
-from typing import List, Dict, Tuple
+from typing import List, Dict, Tuple, Optional
 from bs4 import BeautifulSoup
 import re
+from ..utils.config import get_config
 
 
 class SUMODocParser:
     """Parse SUMO HTML documentation and extract clean text."""
 
-    def __init__(self, docs_path: str = r"D:\02_Research_&_Projects\Research_Ideas_&_Related_Documents\sumo_documentation\docs"):
+    def __init__(self, docs_path: Optional[str] = None):
         """
         Initialize the parser.
 
         Args:
-            docs_path: Path to SUMO documentation folder
+            docs_path: Path to SUMO documentation folder (optional, uses config if not provided)
         """
-        self.docs_path = Path(docs_path)
+        # Get docs path from config if not provided
+        if docs_path is None:
+            config = get_config()
+            self.docs_path = config.rag_docs_dir
+        else:
+            self.docs_path = Path(docs_path)
+
         if not self.docs_path.exists():
-            raise FileNotFoundError(f"Documentation path not found: {docs_path}")
+            raise FileNotFoundError(
+                f"Documentation path not found: {self.docs_path}\n"
+                f"Please update the 'paths.rag_docs_dir' setting in config.yaml"
+            )
 
     def parse_html_file(self, file_path: Path) -> Dict[str, str]:
         """

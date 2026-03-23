@@ -29,5 +29,21 @@ langchain>=0.1.0             # RAG framework
 langchain-groq>=0.0.1        # Groq integration for LangChain
 tiktoken>=0.5.0              # Token counting
 
-# Utilities
+# Configuration & Utilities
 python-dotenv>=1.0.0
+pyyaml>=6.0
+
+# Testing (Phase 1)
+pytest>=7.0
+pytest-cov>=4.0
+pytest-mock>=3.10
+
+# Statistical Analysis (Phase 3)
+pingouin>=0.5.3              # Modern statistical analysis
+scikit-posthocs>=0.7.0       # Post-hoc tests
+scipy>=1.10.0
+
+# Advanced Visualization (Phase 2)
+pydeck>=0.8.0                # Geographic visualization
+folium>=0.14.0               # Interactive maps
+streamlit-folium>=0.11.0

@@ -9,27 +9,36 @@ Author: Mahbub Hassan
 Copyright © 2026 Mahbub Hassan
 """
 
-from typing import List, Dict, Tuple
+from typing import List, Dict, Tuple, Optional
+from pathlib import Path
 from groq import Groq
 from .doc_parser import SUMODocParser
 from .vector_store import SUMOVectorStore
+from ..utils.config import get_config
 
 
 class SUMORagEngine:
     """RAG engine for answering questions about SUMO using official documentation."""
 
-    def __init__(self, api_key: str, docs_path: str = r"D:\02_Research_&_Projects\Research_Ideas_&_Related_Documents\sumo_documentation\docs"):
+    def __init__(self, api_key: str, docs_path: Optional[str] = None):
         """
         Initialize the RAG engine.
 
         Args:
             api_key: Groq API key
-            docs_path: Path to SUMO documentation
+            docs_path: Path to SUMO documentation (optional, uses config if not provided)
         """
         self.api_key = api_key
-        self.docs_path = docs_path
-        self.vector_store = None
         self.groq_client = Groq(api_key=api_key)
+
+        # Get docs path from config if not provided
+        if docs_path is None:
+            config = get_config()
+            self.docs_path = str(config.rag_docs_dir)
+        else:
+            self.docs_path = docs_path
+
+        self.vector_store = None
 
         # Check if vector store exists
         try:

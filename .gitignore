@@ -46,6 +46,9 @@ venv.bak/
 # Streamlit
 .streamlit/secrets.toml
 
+# Configuration (user-specific)
+config.yaml
+
 # SUMO Output Files
 outputs/*.xml
 outputs/*.net.xml
@@ -68,6 +71,7 @@ htmlcov/
 
 # Logs
 *.log
+logs/
 
 # Temporary files
 *.tmp
@@ -78,6 +82,8 @@ nul
 # User data and saved projects
 saved_projects/
 user_data/
+experiments/
+temp/
 
 # Test vector database (development only)
 test_vector_db/

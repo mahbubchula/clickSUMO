@@ -1,0 +1,144 @@
+# ClickSUMO Configuration File
+# ==============================
+# This file contains all configurable settings for clickSUMO.
+# Copy this file to 'config.yaml' and customize for your installation.
+#
+# Note: config.yaml is gitignored and user-specific.
+#       config.example.yaml is the template committed to git.
+
+project:
+  name: clickSUMO
+  version: 2.0.0
+  author: Mahbub Hassan
+
+# Directory paths (relative to project root or absolute)
+paths:
+  # RAG documentation directory
+  # Default: 'sumo_docs' (relative to project root)
+  # Example absolute: '/home/user/sumo_documentation/docs'
+  rag_docs_dir: sumo_docs
+
+  # Vector store database directory
+  vector_store_dir: vector_db
+
+  # Simulation outputs directory
+  outputs_dir: outputs
+
+  # Application logs directory
+  logs_dir: logs
+
+  # Experiments and research data directory
+  experiments_dir: experiments
+
+  # Temporary files directory
+  temp_dir: temp
+
+# RAG (Retrieval-Augmented Generation) settings
+rag:
+  # Maximum number of search results to return
+  max_results: 5
+
+  # Text chunking parameters for vector store
+  chunk_size: 1000
+  chunk_overlap: 200
+
+  # Sentence transformer model for embeddings
+  embedding_model: all-MiniLM-L6-v2
+
+  # Groq API settings (optional - can be set via UI)
+  # api_key: your-groq-api-key-here
+
+# SUMO simulation default parameters
+simulation:
+  # Default simulation step length (seconds)
+  default_step_length: 0.1
+
+  # Default simulation time range (seconds)
+  default_begin_time: 0
+  default_end_time: 3600
+
+  # Maximum vehicles before warning
+  max_vehicles: 10000
+
+  # SUMO executable paths (auto-detected if not specified)
+  # sumo_binary: /usr/bin/sumo
+  # sumo_gui_binary: /usr/bin/sumo-gui
+  # netconvert_binary: /usr/bin/netconvert
+
+# Logging configuration
+logging:
+  # Overall logging level (DEBUG, INFO, WARNING, ERROR, CRITICAL)
+  level: INFO
+
+  # Console output level
+  console_level: INFO
+
+  # File output level (more verbose)
+  file_level: DEBUG
+
+  # Maximum log file size before rotation (MB)
+  max_file_size_mb: 100
+
+  # Number of backup log files to keep
+  backup_count: 5
+
+  # Log experiment executions for reproducibility
+  log_experiments: true
+
+# UI/UX settings
+ui:
+  # Theme name (nebula, default)
+  theme: nebula
+
+  # Page load timeout (seconds)
+  page_load_timeout: 30
+
+  # Auto-save interval for projects (seconds, 0 = disabled)
+  auto_save_interval: 300
+
+  # Show advanced options by default
+  show_advanced: false
+
+# Batch processing settings
+batch:
+  # Maximum parallel simulations (0 = auto-detect CPU cores)
+  max_parallel: 0
+
+  # Enable crash recovery
+  enable_recovery: true
+
+  # Progress update interval (seconds)
+  progress_interval: 5
+
+# Statistical analysis settings
+statistics:
+  # Default significance level (alpha)
+  alpha: 0.05
+
+  # Default confidence level
+  confidence_level: 0.95
+
+  # Minimum sample size for statistical tests
+  min_sample_size: 30
+
+# Publication export settings
+publication:
+  # Default DPI for figures
+  default_dpi: 300
+
+  # Default figure format (png, pdf, eps, svg)
+  default_format: pdf
+
+  # Default journal preset (ieee, elsevier, springer)
+  default_preset: ieee
+
+# Development settings (for contributors)
+development:
+  # Enable debug mode
+  debug: false
+
+  # Enable profiling
+  profiling: false
+
+  # Show internal errors (vs. user-friendly messages)
+  show_stack_traces: false

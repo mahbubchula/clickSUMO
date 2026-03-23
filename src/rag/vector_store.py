@@ -14,24 +14,31 @@ Copyright © 2026 Mahbub Hassan
 import os
 import pickle
 from pathlib import Path
-from typing import List, Dict, Tuple
+from typing import List, Dict, Tuple, Optional
 import numpy as np
 import faiss
 from sentence_transformers import SentenceTransformer
+from ..utils.config import get_config
 
 
 class SUMOVectorStore:
     """Vector database for SUMO documentation using FAISS."""
 
-    def __init__(self, persist_directory: str = "vector_db"):
+    def __init__(self, persist_directory: Optional[str] = None):
         """
         Initialize vector store.
 
         Args:
-            persist_directory: Directory to store the vector database
+            persist_directory: Directory to store the vector database (optional, uses config if not provided)
         """
-        self.persist_directory = Path(persist_directory)
-        self.persist_directory.mkdir(exist_ok=True)
+        # Get persist directory from config if not provided
+        if persist_directory is None:
+            config = get_config()
+            self.persist_directory = config.vector_store_dir
+        else:
+            self.persist_directory = Path(persist_directory)
+
+        self.persist_directory.mkdir(parents=True, exist_ok=True)
 
         # Initialize embedding model
         print("Loading embedding model...")
