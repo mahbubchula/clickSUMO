@@ -7,5 +7,13 @@ This package contains modules for running SUMO simulations:
 """
 
 from .realtime_runner import RealtimeSimulation, SimulationState
+from .batch_runner import BatchRunner, BatchExperiment, Parameter, SweepType
 
-__all__ = ['RealtimeSimulation', 'SimulationState']
+__all__ = [
+    'RealtimeSimulation',
+    'SimulationState',
+    'BatchRunner',
+    'BatchExperiment',
+    'Parameter',
+    'SweepType'
+]
